@@ -1,0 +1,15 @@
+## CombatCoreSystems
+
+- [ホーム](Home)
+- [導入ガイド](Getting-Started)
+- [戦闘・ステータス・元素反応](Gameplay-Systems)
+- [武器・スキル・装備](Weapons-Skills-and-Equipment)
+- [レベル・転生・スキルツリー](Progression)
+- [Mob・Boss・リージョン・スポーン](Mobs-Regions-and-Spawns)
+- [パーティー・戦闘状態・PvP](Party-Combat-and-PvP)
+- [コマンドと権限](Commands-and-Permissions)
+- [設定リファレンス](Configuration)
+- [PlaceholderAPI](PlaceholderAPI)
+- [開発者API](Developer-API)
+- [保存・バックアップ・運用](Storage-Backup-and-Operations)
+- [トラブルシューティング](Troubleshooting)
