@@ -13,7 +13,7 @@ weapons:
     base-atk:
       level-1: 18
       level-100: 420
-    element-bonus:
+    attribute-bonus:
       type: FIRE_DAMAGE
       value: 0.15
     equip-level:
@@ -26,7 +26,7 @@ weapons:
       id: flame_slash
       name: "<red>炎斬"
       multiplier: 1.8
-      element: FIRE
+      attribute: FIRE
       cooldown: 8
       charges: 1
       radius: 3
@@ -35,7 +35,7 @@ weapons:
       id: inferno
       name: "<gold>獄炎"
       multiplier: 4.0
-      element: FIRE
+      attribute: FIRE
       cooldown: 45
       charges: 1
       radius: 6
@@ -95,13 +95,13 @@ divine-hearts:
   flame_heart:
     modifiers:
       FIRE_DAMAGE: 0.20
-    normal-attack-element: FIRE
+    normal-attack-attribute: FIRE
     skill:
-      element: FIRE
+      attribute: FIRE
       multiplier: 1.15
       radius-add: 1.0
     ultimate:
-      element: FIRE
+      attribute: FIRE
       multiplier: 1.25
       radius-add: 2.0
 ```

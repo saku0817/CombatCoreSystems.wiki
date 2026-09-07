@@ -20,7 +20,7 @@ mobs:
       def:
         min: 3
         max: 10
-    native-element: FIRE
+    native-attribute: FIRE
     immunity:
       - FIRE
     resistance:

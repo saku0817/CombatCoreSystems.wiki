@@ -38,14 +38,14 @@
 
 管理権限の親: `combatcoresystems.admin.*`（初期値はOPのみ）
 
-個別権限は `combatcoresystems.admin.level`、`.exp`、`.give`、`.spawn`、`.buff`、`.element`、`.force`、`.region`、`.backup`、`.encyclopedia`、`.reload`、`.save`、`.storage.alert` です。
+個別権限は `combatcoresystems.admin.level`、`.exp`、`.give`、`.spawn`、`.buff`、`.attribute`、`.force`、`.region`、`.backup`、`.encyclopedia`、`.reload`、`.save`、`.storage.alert` です。
 
 | コマンド | 説明 |
 |---|---|
 | `/ccsadmin edit level <player> set\|add\|remove <value>` | レベル編集 |
 | `/ccsadmin edit exp <player> set\|add\|remove <value>` | 経験値編集 |
 | `/ccsadmin edit buff add\|remove <player> <id>` | バフ編集 |
-| `/ccsadmin edit element add\|remove <player> <id>` | 元素付着編集 |
+| `/ccsadmin edit attribute add\|remove <player> <attribute>` | 属性付着編集 |
 | `/ccsadmin edit force on\|off [username]` | 戦闘状態を強制変更 |
 | `/ccsadmin give item <player> <id> <amount>` | 定義アイテム付与 |
 | `/ccsadmin spawn mob\|boss <x> <y> <z> <id>` | Mob／Boss生成 |
@@ -66,6 +66,8 @@
 - プレイヤーが `[username]` を省略: 自分を対象
 - 名前を指定: 指定したオンラインプレイヤーを対象
 - コンソール: `[username]` の省略不可
+
+`edit element` は旧設定との互換用に残していますが、通常は `edit attribute` を使ってください。
 
 ## デバッグ
 

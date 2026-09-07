@@ -2,7 +2,7 @@
 
 - [ホーム](Home)
 - [導入ガイド](Getting-Started)
-- [戦闘・ステータス・元素反応](Gameplay-Systems)
+- [戦闘・ステータス・属性反応](Gameplay-Systems)
 - [武器・スキル・装備](Weapons-Skills-and-Equipment)
 - [レベル・転生・スキルツリー](Progression)
 - [Mob・Boss・リージョン・スポーン](Mobs-Regions-and-Spawns)

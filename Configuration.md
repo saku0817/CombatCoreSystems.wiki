@@ -10,7 +10,7 @@
 | `messages.yml` | メッセージ |
 | `storage.yml` | 保存方式と接続 |
 | `levels.yml` | レベル、経験値、転生、強化素材 |
-| `reactions.yml` | 元素反応 |
+| `reactions.yml` | 属性反応 |
 | `buffs.yml` | バフ／デバフ |
 | `sets.yml` | セット効果 |
 | `gui.yml` | GUIとHUD |
@@ -29,7 +29,7 @@ data-version: 1
 server-name: "<gold>CombatCoreSystems</gold>"
 pvp-enabled: true
 combat-duration-seconds: 10
-element-attachment-seconds: 5
+attribute-attachment-seconds: 5
 autosave-minutes: 20
 backup-hours: 12
 backup-retention: 7
@@ -91,7 +91,7 @@ buffs:
       healing: false
       fixed: 3
       multiplier: 0.10
-      element: FIRE
+      attribute: FIRE
       interval: 20
       critical: false
 ```
@@ -103,19 +103,44 @@ buffs:
 - 基礎: `HP_FLAT`、`HP_PERCENT`、`ATK_FLAT`、`ATK_PERCENT`、`DEF_FLAT`、`DEF_PERCENT`
 - 上級: `CRIT_RATE`、`CRIT_DAMAGE`、`HEALING_POWER`、`COOLDOWN`、`ATTACK_SPEED`
 - 属性: `FIRE_DAMAGE`、`WATER_RESISTANCE` のような各属性の `DAMAGE` / `RESISTANCE`
-- 貫通・低下: `DEF_DOWN`、`DEF_IGNORE`、各属性の `RESISTANCE_DOWN` / `RESISTANCE_IGNORE`
+- 低下: `DEF_DOWN`、各属性の `RESISTANCE_DOWN`
+- 貫通は実装していません。`DEF_IGNORE` と各属性の `RESISTANCE_IGNORE` は無効なキーです。
 
-## 元素反応例
+## 属性反応例
 
 ```yaml
 reactions:
   vaporize:
-    elements: [FIRE, WATER]
-    type: DAMAGE_MULTIPLIER
-    multiplier: 1.5
+    name: "蒸発"
+    attributes: [FIRE, WATER]
+    radius: 0.0
+    cooldown: 2.0
+    damage-components:
+      FIRE: 0.5
+      WATER: 0.5
 ```
 
-実際の全10反応は初回生成される `reactions.yml` を基準に調整してください。
+`reactions.yml` の全キーは `name`、`attributes`、`radius`、`cooldown`、`hits`、`multi-hit-attribute`、`levitation`、`damage-components`、`resistance-down.attribute`、`resistance-down.amount`、`resistance-down.duration` です。`hits` は `multi-hit-attribute` の成分だけに適用します。
+
+## 全設定キー
+
+すべての設定ファイルに共通して `data-version` を先頭に置きます。定義ファイルはIDをキーにした可変長マップです。
+
+- `config.yml`: `server-name`、`pvp-enabled`、`combat-duration-seconds`、`attribute-attachment-seconds`、`autosave-minutes`、`backup-hours`、`backup-retention`、`text-display.enabled`、`.duration-seconds`、`.max-per-player`、`hud.sidebar-enabled`、`.actionbar-enabled`、`.update-ticks`、`region-wand.material`、`performance.max-operations-per-tick`、`attribute-colors.<FIRE|WATER|WIND|THUNDER|MOON>`、`rarity-colors.<1..5>`
+- `messages.yml`: `prefix` と、表示文を管理する任意のメッセージキー。本文では `<player>`、`<damage>`、`<reaction>`、`<heal>` などのプレースホルダーを使えます。
+- `gui.yml`: `main-menu.title`、`.size`、`.entries.<id>.slot|icon|name`、`hud.sidebar-title`、`.sidebar-lines`、`.combat-actionbar`、`.attribute-actionbar`
+- `levels.yml`: `player.max-level`、`.vanilla-exp-multiplier`、`.hp.start|end`、`.atk.start|end`、`.def.start|end`、`.rebirth.hp|atk|def`、`weapon-exp.base|growth`、`equipment-exp.base|growth`、`materials.<id>.*`
+- `storage.yml`: `backend`、`sqlite.file`、`mysql.host|port|database|username|password|use-ssl`
+- `weapons.yml`: `weapons.<id>.name|material|category|rarity|base-atk.level-1|level-100|attribute-bonus.type|value|equip-level.min|max|custom-model-data|lore|skill.*|ultimate.*|limit-breaks.*`
+- `equipment.yml`: `equipment.<id>.name|material|slot|rarity|max-level|main-stat.type|level-1|max-level|substats|set|custom-model-data|lore`
+- `mobs.yml` / `bosses.yml`: `<root>.<id>.name|entity-type|level.min|max|stats.hp.min|max|stats.atk.min|max|stats.def.min|max|native-attribute|immunity|resistance|exp|show-level`
+- `buffs.yml`: `buffs.<id>.kind|target|duration|permanent|max-stacks|reapply|modifiers.flat|percent|tick-effect.healing|fixed|reference|multiplier|attribute|interval|critical`
+- `sets.yml`: `sets.<id>.two-piece.modifiers`、`.four-piece.modifiers`
+- `divine_hearts.yml`: `divine-hearts.<id>.modifiers`、`.rules.normal-attack-element`、`.skill.*`、`.ultimate.*`
+- `skill_trees.yml`: `trees.<id>.nodes.<id>.max-rank|ranks.<rank>.cost|modifiers|requirements.level|rebirth|nodes|exclusive-group`
+- `regions.yml`: `regions.<id>.world|pos1.x|y|z|pos2.x|y|z|full-height|flags.<name>`
+- `spawns.yml`: `spawns.<id>.enabled|region|max-alive|amount|definition|boss|interval-seconds|player-range|despawn-seconds`
+- `encyclopedia.yml`: `categories.<id>.name|icon|entries`
 
 ## 安全な再読込
 

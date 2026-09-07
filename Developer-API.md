@@ -39,7 +39,7 @@ long remainingMs = ccs.combat().remainingMillis(player.getUniqueId());
 ccs.progression().addExperience(player.getUniqueId(), 250);
 ```
 
-## 元素を付着
+## 属性を付着
 
 ```java
 import com.github.saku0817.combatcoresystems.model.Element;
@@ -94,7 +94,7 @@ public final class CombatListener implements Listener {
 - `BeforeDamageEvent`（キャンセル可能）
 - `AfterDamageEvent`
 - `CombatStateEvent`
-- `ElementReactionEvent`
+- `ElementReactionEvent`（Java APIの既存クラス名。ゲーム内の呼称は属性反応）
 - `BossPhaseChangeEvent`
 
-公開サービスにはPlayer、Progression、Combat、Element、Damage、Heal、Buff、Equipment、Skill、Party、Mob、Encyclopediaがあります。API呼び出しはPaperのスレッド規則に従い、エンティティ操作はメインスレッドで行ってください。
+公開サービスにはPlayer、Progression、Combat、属性（Java API名はElement）、Damage、Heal、Buff、Equipment、Skill、Party、Mob、Encyclopediaがあります。API呼び出しはPaperのスレッド規則に従い、エンティティ操作はメインスレッドで行ってください。
