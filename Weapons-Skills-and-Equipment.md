@@ -47,6 +47,25 @@ weapons:
 
 武器経験値は初期設定では二次式（base 100、growth 25）です。
 
+## バニラ武器のATK変換
+
+バニラ武器をメインハンドに持つと、`levels.yml`の設定値がCCS武器ATKとしてプレイヤー基礎ATKへ加算されます。独自武器にはこの変換を重複適用しません。
+
+```yaml
+player:
+  vanilla-weapons:
+    enabled: true
+    conversion-multiplier: 1.0
+    attack-values:
+      IRON_SWORD: 6.0
+      DIAMOND_SWORD: 7.0
+      NETHERITE_AXE: 10.0
+      BOW: 6.0
+      CROSSBOW: 9.0
+```
+
+計算は`変換ATK = attack-values.<MATERIAL> × conversion-multiplier`、最終ATKは`(レベル基礎ATK + 独自武器ATKまたは変換ATK) × (1 + ATK_PERCENT) + ATK_FLAT`です。
+
 ## 装備
 
 装備レアリティは3～5、最大レベルは9／12／15です。スロットは `HEAD`、`CHEST`、`LEGS`、`FEET`、`RESONANCE`、`DIVINE_HEART`、および武器用の `MELEE_WEAPON`、`RANGED_WEAPON` です。

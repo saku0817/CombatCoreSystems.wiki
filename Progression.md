@@ -2,22 +2,37 @@
 
 ## レベルと経験値
 
-プレイヤーレベルは1～100です。Minecraft標準経験値の獲得を検出し、初期設定では5倍してCCS経験値へ変換します。必要経験値と基礎ステータスは `levels.yml` で管理します。
+プレイヤーレベルは1～100です。Minecraft標準のレベル・経験値バー・経験値オーブとは同期せず、CCS独自EXPだけでレベルアップします。独自EXPは、`mobs.yml`または`bosses.yml`で有効にしたMobを倒したプレイヤーへ直接加算されます。
 
 ```yaml
 player:
   max-level: 100
-  vanilla-exp-multiplier: 5
+  minecraft-health-scale: 20
   hp:
-    level-1: 20
-    level-100: 3000
+    start: 20
+    end: 3000
   atk:
-    level-1: 2
-    level-100: 200
+    start: 2
+    end: 200
   def:
-    level-1: 0
-    level-100: 100
+    start: 0
+    end: 100
+  required-exp:
+    mode: QUADRATIC
+    base: 100
+    growth: 25
 ```
+
+必要EXPの`mode`は`QUADRATIC`（`base + growth × (Lv-1)^2`）、`LINEAR`、`FIXED`、`TABLE`から選べます。`TABLE`では`required-exp.values.<level>`を指定します。レベルアップ時は`messages.yml`の`level-up`を使い、`<old_level>`、`<level>`、`<hp_gain>`、`<atk_gain>`、`<def_gain>`を表示できます。
+
+Mob討伐時の設定例:
+
+```yaml
+custom-exp: 25
+drop-custom-exp: true
+```
+
+獲得通知は`messages.yml`の`exp-gained`で編集でき、`<amount>`、`<current>`、`<required>`を利用できます。
 
 ## 転生
 

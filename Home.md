@@ -14,7 +14,7 @@ CombatCoreSystemsは、Paper 26.2 / Java 25向けのARPG・オープンワール
 
 | 項目 | 内容 |
 |---|---|
-| プラグイン | CombatCoreSystems v1.1.0 |
+| プラグイン | CombatCoreSystems v1.2.0 |
 | サーバー | Paper 26.2 |
 | Java | 25 |
 | PlaceholderAPI | 任意（導入時に `%ccs_...%` を提供） |
@@ -24,8 +24,9 @@ CombatCoreSystemsは、Paper 26.2 / Java 25向けのARPG・オープンワール
 
 - プレイヤーデータはUUIDで管理します。
 - Bukkit/Paper APIの操作はメインスレッド、ファイル・DBのI/Oは非同期で処理します。
-- Vanillaの属性・攻撃操作を可能な限り再利用します。
+- Minecraft標準の経験値・レベルとCCSの独自経験値・レベルは完全に独立しています。
+- バニラ武器の攻撃力は設定値でCCS ATKへ変換し、バニラMobの標準防御力はCCS DEF 0として扱います。
 - 設定表示にはAdventure/MiniMessageを使用します。
 - `/ccs` 系GUIは戦闘中に開けません。通常の戦闘状態は最後の攻撃・被弾から10秒です。
 
-本Wikiは最終実装仕様書とv1.1.0のソースコード・初期設定を基準にしています。
+本Wikiは最終実装仕様書とv1.2.0のソースコード・初期設定を基準にしています。

@@ -25,9 +25,36 @@ mobs:
       - FIRE
     resistance:
       WATER: -0.20
-    exp: 45
+    custom-exp: 45
+    drop-custom-exp: true
     show-level: true
 ```
+
+`custom-exp`はMinecraft経験値ではなくCCS独自EXPです。`drop-custom-exp: false`にすると、そのMobを倒しても独自EXPを加算しません。旧`exp`キーも読み込み互換があります。
+
+## バニラMobの編集
+
+`mobs.yml`の`vanilla-mobs`では、自然湧き・スポナー・コマンド等で生成されたバニラMobを独自Mobと同様に編集できます。
+
+```yaml
+vanilla-mobs:
+  zombie:
+    name: "<green>ゾンビ</green>"
+    entity-type: ZOMBIE
+    level: {min: 1, max: 5}
+    stats:
+      hp: {min: 20, max: 40}
+      atk: {min: 3, max: 6}
+      def: {min: 0, max: 0}
+    native-attribute: PHYSICAL
+    immunity: []
+    resistance: {}
+    custom-exp: 10
+    drop-custom-exp: true
+    show-level: true
+```
+
+未登録のバニラMobはCCS計算上のDEFを0として扱い、Minecraft標準Armorによる軽減を二重適用しません。登録したバニラMobは`stats.def`を明示的に設定できます。同じ`entity-type`は1つだけ定義してください。
 
 Bossも同様の基礎項目を持ち、フェーズ移行時に `BossPhaseChangeEvent` が発火します。
 

@@ -36,12 +36,13 @@ backup-retention: 7
 
 text-display:
   enabled: true
-  duration: 0.8
+  show-overdamage: true
+  duration-seconds: 0.8
   max-per-player: 20
 
 hud:
-  sidebar: true
-  actionbar: true
+  sidebar-enabled: true
+  actionbar-enabled: true
   update-ticks: 5
 
 region-wand:
@@ -126,14 +127,14 @@ reactions:
 
 すべての設定ファイルに共通して `data-version` を先頭に置きます。定義ファイルはIDをキーにした可変長マップです。
 
-- `config.yml`: `server-name`、`pvp-enabled`、`combat-duration-seconds`、`attribute-attachment-seconds`、`autosave-minutes`、`backup-hours`、`backup-retention`、`text-display.enabled`、`.duration-seconds`、`.max-per-player`、`hud.sidebar-enabled`、`.actionbar-enabled`、`.update-ticks`、`region-wand.material`、`performance.max-operations-per-tick`、`attribute-colors.<FIRE|WATER|WIND|THUNDER|MOON>`、`rarity-colors.<1..5>`
-- `messages.yml`: `prefix` と、表示文を管理する任意のメッセージキー。本文では `<player>`、`<damage>`、`<reaction>`、`<heal>` などのプレースホルダーを使えます。
+- `config.yml`: `server-name`、`pvp-enabled`、`combat-duration-seconds`、`attribute-attachment-seconds`、`autosave-minutes`、`backup-hours`、`backup-retention`、`text-display.enabled`、`.show-overdamage`、`.duration-seconds`、`.max-per-player`、`hud.sidebar-enabled`、`.actionbar-enabled`、`.update-ticks`、`region-wand.material`、`performance.max-operations-per-tick`、`attribute-colors.<FIRE|WATER|WIND|THUNDER|MOON>`、`rarity-colors.<1..5>`
+- `messages.yml`: `prefix`、`exp-gained`、`level-up`、`damage-display.normal|critical|reaction|overdamage|heal`と、表示文を管理する各メッセージキー。本文では`<player>`、`<amount>`、`<current>`、`<required>`、`<old_level>`、`<level>`、`<hp_gain>`、`<atk_gain>`、`<def_gain>`、`<damage>`、`<overdamage>`、`<reaction>`、`<heal>`などを使えます。
 - `gui.yml`: `main-menu.title`、`.size`、`.entries.<id>.slot|icon|name`、`hud.sidebar-title`、`.sidebar-lines`、`.combat-actionbar`、`.attribute-actionbar`
-- `levels.yml`: `player.max-level`、`.vanilla-exp-multiplier`、`.hp.start|end`、`.atk.start|end`、`.def.start|end`、`.rebirth.hp|atk|def`、`weapon-exp.base|growth`、`equipment-exp.base|growth`、`materials.<id>.*`
+- `levels.yml`: `player.max-level`、`.minecraft-health-scale`、`.hp.start|end`、`.atk.start|end`、`.def.start|end`、`.required-exp.mode|base|growth|values.<level>`、`.vanilla-weapons.enabled|conversion-multiplier|attack-values.<MATERIAL>`、`.rebirth.hp|atk|def`、`weapon-exp.mode|base|growth`、`equipment-exp.mode|base|growth`、`materials.<id>.name|material|exp|type|custom-model-data|lore`
 - `storage.yml`: `backend`、`sqlite.file`、`mysql.host|port|database|username|password|use-ssl`
 - `weapons.yml`: `weapons.<id>.name|material|category|rarity|base-atk.level-1|level-100|attribute-bonus.type|value|equip-level.min|max|custom-model-data|lore|skill.*|ultimate.*|limit-breaks.*`
 - `equipment.yml`: `equipment.<id>.name|material|slot|rarity|max-level|main-stat.type|level-1|max-level|substats|set|custom-model-data|lore`
-- `mobs.yml` / `bosses.yml`: `<root>.<id>.name|entity-type|level.min|max|stats.hp.min|max|stats.atk.min|max|stats.def.min|max|native-attribute|immunity|resistance|exp|show-level`
+- `mobs.yml` / `bosses.yml`: `mobs.<id>`、`vanilla-mobs.<id>`、`bosses.<id>`の各定義で`name|entity-type|level.min|max|stats.hp.min|max|stats.atk.min|max|stats.def.min|max|native-attribute|immunity|resistance.<ATTRIBUTE>|custom-exp|drop-custom-exp|show-level|drops.<id>.item|amount|chance|skills.<id>.*`を指定します。旧`exp`も互換読込します。
 - `buffs.yml`: `buffs.<id>.kind|target|duration|permanent|max-stacks|reapply|modifiers.flat|percent|tick-effect.healing|fixed|reference|multiplier|attribute|interval|critical`
 - `sets.yml`: `sets.<id>.two-piece.modifiers`、`.four-piece.modifiers`
 - `divine_hearts.yml`: `divine-hearts.<id>.modifiers`、`.rules.normal-attack-element`、`.skill.*`、`.ultimate.*`
