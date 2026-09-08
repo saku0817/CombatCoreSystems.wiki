@@ -8,6 +8,7 @@
 player:
   max-level: 100
   minecraft-health-scale: 20
+  minecraft-max-health: 1024
   hp:
     start: 20
     end: 3000
@@ -33,6 +34,8 @@ drop-custom-exp: true
 ```
 
 獲得通知は`messages.yml`の`exp-gained`で編集でき、`<amount>`、`<current>`、`<required>`を利用できます。
+
+CCS上の最大HPは1024を超えて増加できます。`minecraft-max-health`はMinecraft内部に設定する実HP上限であり、CCSの現在HPと最大HPはその範囲へ比例変換されます。HUD、Placeholder、ダメージ、回復、保存には変換前のCCS仮想HPを使用します。
 
 ## 転生
 

@@ -98,3 +98,5 @@ public final class CombatListener implements Listener {
 - `BossPhaseChangeEvent`
 
 公開サービスにはPlayer、Progression、Combat、属性（Java API名はElement）、Damage、Heal、Buff、Equipment、Skill、Party、Mob、Encyclopediaがあります。API呼び出しはPaperのスレッド規則に従い、エンティティ操作はメインスレッドで行ってください。
+
+v1.2.1ではメイン武器登録が廃止され、`EquipmentApi#equipMainHand`は互換維持のため残る非推奨のno-op（常に`false`）です。武器はプレイヤーのホットバーから自動認識されます。

@@ -33,6 +33,8 @@ attribute-attachment-seconds: 5
 autosave-minutes: 20
 backup-hours: 12
 backup-retention: 7
+damage:
+  global-multiplier: 2.0
 
 text-display:
   enabled: true
@@ -127,12 +129,12 @@ reactions:
 
 すべての設定ファイルに共通して `data-version` を先頭に置きます。定義ファイルはIDをキーにした可変長マップです。
 
-- `config.yml`: `server-name`、`pvp-enabled`、`combat-duration-seconds`、`attribute-attachment-seconds`、`autosave-minutes`、`backup-hours`、`backup-retention`、`text-display.enabled`、`.show-overdamage`、`.duration-seconds`、`.max-per-player`、`hud.sidebar-enabled`、`.actionbar-enabled`、`.update-ticks`、`region-wand.material`、`performance.max-operations-per-tick`、`attribute-colors.<FIRE|WATER|WIND|THUNDER|MOON>`、`rarity-colors.<1..5>`
-- `messages.yml`: `prefix`、`exp-gained`、`level-up`、`damage-display.normal|critical|reaction|overdamage|heal`と、表示文を管理する各メッセージキー。本文では`<player>`、`<amount>`、`<current>`、`<required>`、`<old_level>`、`<level>`、`<hp_gain>`、`<atk_gain>`、`<def_gain>`、`<damage>`、`<overdamage>`、`<reaction>`、`<heal>`などを使えます。
-- `gui.yml`: `main-menu.title`、`.size`、`.entries.<id>.slot|icon|name`、`hud.sidebar-title`、`.sidebar-lines`、`.combat-actionbar`、`.attribute-actionbar`
-- `levels.yml`: `player.max-level`、`.minecraft-health-scale`、`.hp.start|end`、`.atk.start|end`、`.def.start|end`、`.required-exp.mode|base|growth|values.<level>`、`.vanilla-weapons.enabled|conversion-multiplier|attack-values.<MATERIAL>`、`.rebirth.hp|atk|def`、`weapon-exp.mode|base|growth`、`equipment-exp.mode|base|growth`、`materials.<id>.name|material|exp|type|custom-model-data|lore`
+- `config.yml`: `server-name`、`pvp-enabled`、`combat-duration-seconds`、`attribute-attachment-seconds`、`autosave-minutes`、`backup-hours`、`backup-retention`、`damage.global-multiplier`、`text-display.enabled`、`.show-overdamage`、`.duration-seconds`、`.max-per-player`、`hud.sidebar-enabled`、`.actionbar-enabled`、`.update-ticks`、`region-wand.material`、`performance.max-operations-per-tick`、`attribute-colors.<FIRE|WATER|WIND|THUNDER|MOON>`、`rarity-colors.<1..5>`
+- `messages.yml`: `prefix`、`exp-gained`、`level-up`、`weapon-audit-moved`、`damage-display.normal|critical|reaction|overdamage|heal`と、表示文を管理する各メッセージキー。本文では`<player>`、`<amount>`、`<current>`、`<required>`、`<old_level>`、`<level>`、`<hp_gain>`、`<atk_gain>`、`<def_gain>`、`<damage>`、`<overdamage>`、`<reaction>`、`<heal>`などを使えます。
+- `gui.yml`: `main-menu.title`、`.size`、`.entries.<id>.slot|icon|name`、`enhancement.title`、`.player.name|lore`、`.weapon.name|lore`、`.equipment.name|lore`、`.conversion.name|lore`、`.weapon-list-title`、`.equipment-list-title`、`.detail-title`、`.conversion-title`、`.preview-name|before|after|gain`、`.player-target`、`.material-count|exp|controls`、`.limit-break|limit-break-lore|limit-break-success`、`.confirm|success|failure|conversion-failed`、`.conversion-count|conversion-controls|tier-controls`、`hud.sidebar-title`、`.sidebar-lines`、`.combat-actionbar`、`.attribute-actionbar`
+- `levels.yml`: `player.max-level`、`.minecraft-health-scale`、`.minecraft-max-health`、`.hp.start|end`、`.atk.start|end`、`.def.start|end`、`.required-exp.mode|base|growth|values.<level>`、`.vanilla-weapons.enabled|conversion-multiplier|attack-values.<MATERIAL>`、`.rebirth.hp|atk|def`、`weapon-exp.mode|base|growth`、`equipment-exp.mode|base|growth`、`materials.<id>.name|material|exp|type|custom-model-data|lore`
 - `storage.yml`: `backend`、`sqlite.file`、`mysql.host|port|database|username|password|use-ssl`
-- `weapons.yml`: `weapons.<id>.name|material|category|rarity|base-atk.level-1|level-100|attribute-bonus.type|value|equip-level.min|max|custom-model-data|lore|skill.*|ultimate.*|limit-breaks.*`
+- `weapons.yml`: `weapons.<id>.name|material|type|rarity|base-atk.level-1|level-100|attribute-bonus.type|value|equip-level.min|max|custom-model-data|lore|skill.*|ultimate.*|limit-breaks.*`（`type`は`MELEE|RANGED`、旧`category`も互換読込）
 - `equipment.yml`: `equipment.<id>.name|material|slot|rarity|max-level|main-stat.type|level-1|max-level|substats|set|custom-model-data|lore`
 - `mobs.yml` / `bosses.yml`: `mobs.<id>`、`vanilla-mobs.<id>`、`bosses.<id>`の各定義で`name|entity-type|level.min|max|stats.hp.min|max|stats.atk.min|max|stats.def.min|max|native-attribute|immunity|resistance.<ATTRIBUTE>|custom-exp|drop-custom-exp|show-level|drops.<id>.item|amount|chance|skills.<id>.*`を指定します。旧`exp`も互換読込します。
 - `buffs.yml`: `buffs.<id>.kind|target|duration|permanent|max-stacks|reapply|modifiers.flat|percent|tick-effect.healing|fixed|reference|multiplier|attribute|interval|critical`
