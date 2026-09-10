@@ -5,16 +5,16 @@
 1パーティーは最大4人です。招待の有効時間は60秒で、メンバー同士のダメージは無効です。
 
 ```text
-/ccs party create
-/ccs party invite Steve
-/ccs party accept
-/ccs party decline
-/ccs party list
-/ccs party chat パーティー向けメッセージ
-/ccs party leader Alex
-/ccs party kick Steve
-/ccs party leave
-/ccs party disband
+/ccs open party create
+/ccs open party invite Steve
+/ccs open party accept Steve
+/ccs open party decline Steve
+/ccs open party list
+/ccs open party chat パーティー向けメッセージ
+/ccs open party leader Alex
+/ccs open party kick Steve
+/ccs open party leave
+/ccs open party disband
 ```
 
 ## PvP
@@ -44,3 +44,9 @@
 - コンソール: 名前指定が必須
 
 状態の切り替わりは公開APIの `CombatStateEvent` でも監視できます。
+
+## GUIと戦闘退出違反
+
+`/ccs open party`から招待・招待の承認/辞退・退出、リーダーによる除名/移譲/解散を通常タップで操作できます。
+
+戦闘中に退出すると違反を1件記録します。各違反は発生から24時間で個別に失効します。オフラインも経過時間に含みます。未失効の違反が4件になるとLvが1下がり、件数がリセットされます。旧データは保存時刻を基準に移行します。詳細は[v1.3.0ガイド](v1.3.0)を参照してください。

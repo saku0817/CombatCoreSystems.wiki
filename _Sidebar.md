@@ -1,6 +1,7 @@
 ## CombatCoreSystems
 
 - [ホーム](Home)
+- [v1.3.0 操作・移行・debug](v1.3.0)
 - [導入ガイド](Getting-Started)
 - [戦闘・ステータス・属性反応](Gameplay-Systems)
 - [武器・スキル・装備](Weapons-Skills-and-Equipment)

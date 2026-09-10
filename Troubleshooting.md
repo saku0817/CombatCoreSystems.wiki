@@ -36,7 +36,7 @@ PlaceholderAPIが正常に起動し、CombatCoreSystemsより先に利用可能�
 - `text-display.max-per-player` を下げる
 - `performance.max-operations-per-tick` を調整する
 - スポーン定義の `max-alive` と範囲を見直す
-- `/ccs debug` は調査時のみ有効にする
+- `/ccsadmin debug` は調査時のみ有効にする
 
 ## 復旧の基本手順
 

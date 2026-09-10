@@ -14,7 +14,7 @@ weapons:
       level-1: 18
       level-100: 420
     attribute-bonus:
-      type: FIRE_DAMAGE
+      type: FIRE
       value: 0.15
     equip-level:
       min: 20
@@ -27,7 +27,7 @@ weapons:
       name: "<red>炎斬"
       multiplier: 1.8
       attribute: FIRE
-      cooldown: 8
+      cooldown-seconds: 8
       charges: 1
       radius: 3
       target: ENEMY
@@ -36,13 +36,13 @@ weapons:
       name: "<gold>獄炎"
       multiplier: 4.0
       attribute: FIRE
-      cooldown: 45
+      cooldown-seconds: 45
       charges: 1
       radius: 6
       target: AREA
     limit-breaks:
       1:
-        atk-percent: 0.05
+        skill.multiplier: 2.0
 ```
 
 武器経験値は初期設定では二次式（base 100、growth 25）です。
@@ -66,9 +66,11 @@ weapons:
 | 装備レベルアップ | インベントリ内・装備中の装備を選んで強化 |
 | 変換 | 実物と数値素材の相互変換、上級・下級の10:1変換 |
 
-強化詳細では各素材を左クリックで+1、右クリックで-1、Shift併用で±10します。強化前レベル/EXP、強化後レベル/EXP、上昇幅を確認してから確定できます。
+強化詳細では各素材の上の「1個増やす」、下の「1個減らす」を通常クリック・タップします。強化前レベル/EXP、強化後レベル/EXP、上昇幅を確認してから確定できます。
 
-変換画面では左クリックで実物1個を数値化、右クリックで数値1個を実物化します。Shift+左クリックは同種の下級素材10個を上級素材1個へ、Shift+右クリックは上級素材1個を下級素材10個へ変換します。数値素材はプレイヤーデータへ永続保存されます。
+変換画面で素材を選ぶと、実物→数値、数値→実物、上級へ、下級への4ボタンを表示します。等級変換は数値素材を10:1で交換します。数値素材はプレイヤーデータへ永続保存されます。
+
+スキルは`/ccs skill`、必殺技は`/ccs ultimate`を手持ちCCS武器で実行します。装備は`/ccs open equipments`から選択でき、装備中のアイコンをタップすると解除できます。Java／Bedrock共通の操作です。[詳細](v1.3.0)を参照してください。
 
 ## バニラ武器のATK変換
 
@@ -105,10 +107,8 @@ equipment:
       level-1: 12
       max-level: 85
     substats:
-      - type: HP_PERCENT
-        value: 0.08
-      - type: CRIT_RATE
-        value: 0.04
+      - HP_PERCENT
+      - CRIT_RATE
     set: guardian
     lore:
       - "<gray>守護者セット"
@@ -137,15 +137,16 @@ divine-hearts:
   flame_heart:
     modifiers:
       FIRE_DAMAGE: 0.20
-    normal-attack-attribute: FIRE
-    skill:
-      attribute: FIRE
-      multiplier: 1.15
-      radius-add: 1.0
-    ultimate:
-      attribute: FIRE
-      multiplier: 1.25
-      radius-add: 2.0
+    rules:
+      normal-attack-attribute: FIRE
+      skill:
+        attribute: FIRE
+        multiplier: 1.15
+        radius-add: 1.0
+      ultimate:
+        attribute: FIRE
+        multiplier: 1.25
+        radius-add: 2.0
 ```
 
 通常攻撃の属性変換と、スキル／必殺技の属性・倍率・範囲補正を設定できます。

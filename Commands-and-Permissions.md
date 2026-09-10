@@ -10,7 +10,7 @@
 
 | コマンド | 説明 |
 |---|---|
-| `/ccs` | メインメニュー |
+| `/ccs` | ヘルプ |
 | `/ccs help` | ヘルプ |
 | `/ccs menu` | メインメニュー |
 | `/ccs open stats` | ステータスGUI |
@@ -18,21 +18,25 @@
 | `/ccs open skilltree` | スキルツリーGUI |
 | `/ccs open rebirth` | 転生GUI |
 | `/ccs open party` | パーティーGUI |
-| `/ccs encyclopedia` | 図鑑GUI |
+| `/ccs open enhancement` | 強化・変換GUI |
+| `/ccs open settings` | 設定GUI |
+| `/ccs skill` | 手持ちCCS武器のスキル |
+| `/ccs ultimate` | 手持ちCCS武器の必殺技 |
+| `/ccs open encyclopedia` | 図鑑GUI |
 | `/ccs setting pvp on\|off` | 個人PvP設定 |
 | `/ccs setting hud` | HUD表示切替 |
 | `/ccs setting controls [value]` | 操作方式設定 |
-| `/ccs party create` | パーティー作成 |
-| `/ccs party invite <player>` | 招待 |
-| `/ccs party accept\|decline` | 招待へ応答 |
-| `/ccs party leave` | 脱退 |
-| `/ccs party kick <player>` | 除名 |
-| `/ccs party leader <player>` | リーダー譲渡 |
-| `/ccs party disband` | 解散 |
-| `/ccs party list` | メンバー表示 |
-| `/ccs party chat <message>` | パーティーチャット |
+| `/ccs open party create` | パーティー作成 |
+| `/ccs open party invite <player>` | 招待 |
+| `/ccs open party accept\|decline <inviter>` | 招待へ応答 |
+| `/ccs open party leave` | 脱退 |
+| `/ccs open party kick <player>` | 除名 |
+| `/ccs open party leader <player>` | リーダー譲渡 |
+| `/ccs open party disband` | 解散 |
+| `/ccs open party list` | メンバー表示 |
+| `/ccs open party chat <message>` | パーティーチャット |
 
-`/ccs` 系はプレイヤー専用で、戦闘中は利用できません。
+`/ccs` 系はプレイヤー専用です。`skill`・`ultimate`は戦闘中も使えます。ほかの一般コマンドは戦闘中に使えません。追加権限は`combatcoresystems.command.skill`、`.ultimate`、`.open.encyclopedia`、`.open.enhancement`、`.open.settings`です。
 
 ## 管理コマンド
 
@@ -71,14 +75,16 @@
 
 ## デバッグ
 
-権限: `combatcoresystems.command.debug`
+権限: `combatcoresystems.admin.debug`
 
 ```text
-/ccs debug on [duration]
-/ccs debug off
-/ccs debug schedule <delay> [duration]
-/ccs debug status
-/ccs debug cancel
+/ccsadmin debug on [duration]
+/ccsadmin debug off
+/ccsadmin debug schedule <delay> [duration]
+/ccsadmin debug status
+/ccsadmin debug cancel
 ```
 
 期間・遅延は `10s`、`5m`、`1h` のように指定します。
+
+`on`の期間省略時は10分です。`off`と`cancel`は記録・予約を両方停止します。記録対象は実行者自身の攻撃で、倍率・対象UUID・最終ダメージ・会心をチャット、コンソール、`plugins/CombatCoreSystems/logs/debug/YYYY-MM-DD.log`へ出力します。[操作例](v1.3.0#debug)も参照してください。

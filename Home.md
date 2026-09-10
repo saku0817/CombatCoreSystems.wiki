@@ -5,6 +5,7 @@ CombatCoreSystemsは、Paper 26.2 / Java 25向けのARPG・オープンワール
 ## はじめに
 
 - 初めて導入する: [導入ガイド](Getting-Started)
+- v1.3.0の操作・移行・設定例・debug: [v1.3.0ガイド](v1.3.0)
 - 管理コマンドを探す: [コマンドと権限](Commands-and-Permissions)
 - 定義ファイルを書く: [設定リファレンス](Configuration)
 - 他プラグインから連携する: [開発者API](Developer-API)
@@ -14,7 +15,7 @@ CombatCoreSystemsは、Paper 26.2 / Java 25向けのARPG・オープンワール
 
 | 項目 | 内容 |
 |---|---|
-| プラグイン | CombatCoreSystems v1.2.1 |
+| プラグイン | CombatCoreSystems v1.3.0 |
 | サーバー | Paper 26.2 |
 | Java | 25 |
 | PlaceholderAPI | 任意（導入時に `%ccs_...%` を提供） |
@@ -31,4 +32,4 @@ CombatCoreSystemsは、Paper 26.2 / Java 25向けのARPG・オープンワール
 - 設定表示にはAdventure/MiniMessageを使用します。
 - `/ccs` 系GUIは戦闘中に開けません。通常の戦闘状態は最後の攻撃・被弾から10秒です。
 
-本Wikiは最終実装仕様書とv1.2.1のソースコード・初期設定を基準にしています。
+本Wikiは最終実装仕様書とv1.3.0のソースコード・初期設定を基準にしています。
