@@ -5,6 +5,7 @@ CombatCoreSystemsは、Paper 26.2 / Java 25向けのARPG・オープンワール
 ## はじめに
 
 - 初めて導入する: [導入ガイド](Getting-Started)
+- v1.3.1の修正理由・変更前後・装備とスキル: [v1.3.1ガイド](v1.3.1)
 - v1.3.0の操作・移行・設定例・debug: [v1.3.0ガイド](v1.3.0)
 - 管理コマンドを探す: [コマンドと権限](Commands-and-Permissions)
 - 定義ファイルを書く: [設定リファレンス](Configuration)
@@ -15,7 +16,7 @@ CombatCoreSystemsは、Paper 26.2 / Java 25向けのARPG・オープンワール
 
 | 項目 | 内容 |
 |---|---|
-| プラグイン | CombatCoreSystems v1.3.0 |
+| プラグイン | CombatCoreSystems v1.3.1 |
 | サーバー | Paper 26.2 |
 | Java | 25 |
 | PlaceholderAPI | 任意（導入時に `%ccs_...%` を提供） |
