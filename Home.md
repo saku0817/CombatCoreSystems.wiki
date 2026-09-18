@@ -4,6 +4,9 @@ CombatCoreSystemsは、Paper 26.2 / Java 25向けのARPG・オープンワール
 
 ## はじめに
 
+- v1.4.3の負荷対策・入力・限界突破・追加キー: [v1.4.3ガイド](v1.4.3)
+- ChatGPTでYAMLを作る: [引き継ぎ書](ChatGPT-YAML-Handoff) と [完全参照](ChatGPT-YAML-Reference)
+
 - v1.4.2のWebエディタ・Mob HP・神心・装備・入力ログ: [v1.4.2ガイド](v1.4.2)
 - v1.4.1の表示・負荷対策・BE入力診断・設定キー: [v1.4.1ガイド](v1.4.1)
 
@@ -20,7 +23,7 @@ CombatCoreSystemsは、Paper 26.2 / Java 25向けのARPG・オープンワール
 
 | 項目 | 内容 |
 |---|---|
-| プラグイン | CombatCoreSystems v1.4.2 |
+| プラグイン | CombatCoreSystems v1.4.3 |
 | サーバー | Paper 26.2 |
 | Java | 25 |
 | PlaceholderAPI | 任意（導入時に `%ccs_...%` を提供） |
@@ -37,4 +40,4 @@ CombatCoreSystemsは、Paper 26.2 / Java 25向けのARPG・オープンワール
 - 設定表示にはAdventure/MiniMessageを使用します。
 - `/ccs` 系GUIは戦闘中に開けません。通常の戦闘状態は最後の攻撃・被弾から10秒です。
 
-本Wikiは最終実装仕様書と各更新仕様に基づきます。最新の変更点はv1.4.2ガイドを参照してください。
+本Wikiは最終実装仕様書と各更新仕様に基づきます。最新の変更点はv1.4.3ガイドを参照してください。

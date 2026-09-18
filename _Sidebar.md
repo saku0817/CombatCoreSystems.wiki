@@ -1,6 +1,8 @@
 ## CombatCoreSystems
 
 - [ホーム](Home)
+- [v1.4.3 修正・限界突破・追加コマンド](v1.4.3)
+- [ChatGPT用YAML引き継ぎ書](ChatGPT-YAML-Handoff)
 - [v1.4.2 Webエディタ・Mob HP・装備・神心](v1.4.2)
 - [v1.4.0 武器・天賦・操作・計算式](v1.4.0)
 - [v1.3.1 修正・変更記録](v1.3.1)
