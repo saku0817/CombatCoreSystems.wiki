@@ -1,6 +1,8 @@
 ## CombatCoreSystems
 
 - [ホーム](Home)
+- [v1.4.4 装備抽選・セット条件・管理GUI](v1.4.4)
+- [v1.4.4 YAML生成GPT用差分](ChatGPT-YAML-v1.4.4)
 - [v1.4.3 修正・限界突破・追加コマンド](v1.4.3)
 - [ChatGPT用YAML引き継ぎ書](ChatGPT-YAML-Handoff)
 - [v1.4.2 Webエディタ・Mob HP・装備・神心](v1.4.2)

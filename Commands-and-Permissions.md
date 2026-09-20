@@ -1,5 +1,15 @@
 # コマンドと権限
 
+v1.4.4追加:
+
+- `/ccs status`：本人だけへステータスをチャット表示。戦闘中も可。権限`combatcoresystems.command.status`。
+- `/ccsadmin menu`：ゲーム内管理GUI。権限`combatcoresystems.admin.menu`。個体編集には`combatcoresystems.admin.itemstats`も必要。付与・他のコマンド実行には従来の個別権限も必要。
+- 管理コマンドの対象で`@s`・`@p`・`@a`・`@r`・`@e[type=player]`等を使用可能。オンラインのプレイヤーにだけ適用。
+- 例：`/ccsadmin edit force off @s`、`/ccsadmin itemlevel 10 @s`、`/ccsadmin edit level @a set 10`。
+- `/ccsadmin give item`の数量は1～2304。複数対象では各対象へ順次実行。
+
+詳細・変更理由は[v1.4.4ガイド](v1.4.4)。
+
 v1.4.3追加: `/ccsadmin itemlevel <level> [player]`（権限 `combatcoresystems.admin.itemlevel`）。対象の利き手のCCS武器・装備を指定Lvに変更し、残りEXPを0にします。プレイヤー省略時は自分、コンソールは対象指定必須。限界突破・サブステ抽選結果は維持します。
 
 `<値>` は必須、`[値]` は任意です。プレイヤー名を受け取る編集コマンドはUUIDに解決して保存します。
