@@ -1,5 +1,7 @@
 # 設定リファレンス
 
+v1.4.5の汎用Trigger・Action・Stack・Field、イベント補正・回復連動・範囲選択の全追加キーは [v1.4.5 YAML差分](ChatGPT-YAML-v1.4.5) を参照してください。弓のチャージ式と互換性は [v1.4.5ガイド](v1.4.5) に記載しています。
+
 v1.4.4の装備抽選候補・セット条件トリガー・モブの図鑑material・GUI追加キーは [GPT用YAML差分](ChatGPT-YAML-v1.4.4) に全追加仕様と実装例を記載しています。
 
 v1.4.3の段階別武器定義・天賦hand・追加表示設定は [v1.4.3ガイド](v1.4.3) を参照してください。ChatGPTによる設定作成には [引き継ぎ書](ChatGPT-YAML-Handoff) と [完全参照](ChatGPT-YAML-Reference) を使用できます。
