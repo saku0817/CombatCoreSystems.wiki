@@ -4,6 +4,9 @@ CombatCoreSystemsは、Paper 26.2 / Java 25向けのARPG・オープンワール
 
 ## はじめに
 
+- v1.4.6の装備成長表・治癒力・追憶・戦闘/移動拡張: [v1.4.6ガイド](v1.4.6)
+- YAML生成GPTへ渡す最新追加仕様: [v1.4.6差分](ChatGPT-YAML-v1.4.6)
+
 - v1.4.5の弓・汎用Trigger／Action／Stack／Field: [v1.4.5ガイド](v1.4.5)
 - YAML生成GPTへ渡す最新追加仕様: [v1.4.5差分](ChatGPT-YAML-v1.4.5)
 
